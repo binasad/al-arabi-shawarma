@@ -12,13 +12,15 @@ export default function Platters() {
         <ul className="mt-9 grid gap-12 lg:mt-12 lg:grid-cols-[1fr_1.2fr_1.45fr] lg:gap-8">
           {platters.map(item => (
             <li key={item.id} className="grid gap-5 md:grid-cols-2 md:gap-8 lg:flex lg:flex-col lg:gap-5">
-              <div className="relative h-[250px] overflow-hidden rounded-lg md:h-full md:min-h-[300px] lg:h-[340px] lg:min-h-0">
+              <div
+                className={`relative h-[250px] overflow-hidden rounded-lg md:h-full md:min-h-[300px] lg:h-[340px] lg:min-h-0 ${item.cutout ? 'bg-turmeric' : ''}`}
+              >
                 <Image
                   src={item.image}
                   alt={item.name}
                   fill
                   sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
+                  className={item.cutout ? 'object-contain p-4' : 'object-cover'}
                 />
               </div>
               <div className="flex flex-1 flex-col">

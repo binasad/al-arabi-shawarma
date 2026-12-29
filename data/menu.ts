@@ -7,6 +7,7 @@ export interface MenuItem {
   description: string
   price: number // PKR
   image: string
+  cutout?: boolean // transparent photo, shown whole on a yellow ground
   category: Category
   includes?: string[]
   badge?: Badge
@@ -87,7 +88,8 @@ export const menuItems: MenuItem[] = [
     name: 'Al Beirut Platter',
     description: 'The family feast',
     price: 1800,
-    image: '/media/sish-tavuk.jpeg',
+    image: '/media/al-beirut-platter.webp',
+    cutout: true,
     category: 'platters',
     includes: [
       '3 shawarma wraps, 18 bites',
