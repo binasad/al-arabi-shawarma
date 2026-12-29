@@ -1,12 +1,13 @@
 import { getImageProps } from 'next/image'
+import { media } from '@/lib/media'
 import { sections } from '@/lib/sections'
 import { formatPrice, lowestPrice } from '@/data/menu'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact'
 
 export default function Hero() {
   const shared = { alt: '', sizes: '100vw', loading: 'eager', fetchPriority: 'high' } as const
-  const { props: phone } = getImageProps({ ...shared, src: '/media/durum-kebab.jpeg', width: 896, height: 1200 })
-  const { props: wide } = getImageProps({ ...shared, src: '/media/hero.jpeg', width: 1376, height: 768 })
+  const { props: phone } = getImageProps({ ...shared, src: media('/media/durum-kebab.jpeg'), width: 896, height: 1200 })
+  const { props: wide } = getImageProps({ ...shared, src: media('/media/hero.jpeg'), width: 1376, height: 768 })
 
   return (
     <section id="top" className="overflow-hidden bg-turmeric pb-8 md:pb-14">

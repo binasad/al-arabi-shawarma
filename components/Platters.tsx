@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { media } from '@/lib/media'
 import Quantity from './Quantity'
 import { formatPrice, platters } from '@/data/menu'
 
@@ -16,7 +17,7 @@ export default function Platters() {
                 className={`relative h-[250px] overflow-hidden rounded-lg md:h-full md:min-h-[300px] lg:h-[340px] lg:min-h-0 ${item.cutout ? 'bg-turmeric' : ''}`}
               >
                 <Image
-                  src={item.image}
+                  src={media(item.image)}
                   alt={item.name}
                   fill
                   sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"

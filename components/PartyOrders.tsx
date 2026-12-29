@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { media } from '@/lib/media'
 import { useState } from 'react'
 import WhatsAppIcon from './WhatsAppIcon'
 import { whatsappLink } from '@/lib/contact'
@@ -60,7 +61,7 @@ export default function PartyOrders() {
         </div>
 
         <Image
-          src="/media/party-carver.webp"
+          src={media('/media/party-carver.webp')}
           alt="Drawing of a chef carving shawarma from an upright spit"
           width={1054}
           height={906}

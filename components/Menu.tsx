@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { media } from '@/lib/media'
 import Quantity from './Quantity'
 import { Badge, formatPrice, wraps } from '@/data/menu'
 
@@ -10,7 +11,7 @@ export default function Menu() {
       <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="relative hidden md:block md:h-[380px] lg:h-auto">
           <Image
-            src="/media/durums-wraps.jpeg"
+            src={media('/media/durums-wraps.jpeg')}
             alt="A grilled wrap filled with meat, salad and sauce"
             fill
             sizes="(min-width: 1024px) 42vw, 100vw"
