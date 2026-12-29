@@ -1,91 +1,56 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
-import { useLang } from '@/context/LanguageContext'
+import { getImageProps } from 'next/image'
+import { sections } from '@/lib/sections'
+import { formatPrice, lowestPrice } from '@/data/menu'
+import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact'
 
 export default function Hero() {
-  const { tr } = useLang()
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const tagRef = useRef<HTMLParagraphElement>(null)
-  const btnRef = useRef<HTMLButtonElement>(null)
-  const estRef = useRef<HTMLParagraphElement>(null)
-
-  useEffect(() => {
-    const els = [estRef.current, titleRef.current, tagRef.current, btnRef.current]
-    els.forEach((el, i) => {
-      if (!el) return
-      el.style.opacity = '0'
-      el.style.transform = 'translateY(28px)'
-      setTimeout(() => {
-        if (!el) return
-        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease'
-        el.style.opacity = '1'
-        el.style.transform = 'translateY(0)'
-      }, 2100 + i * 180)
-    })
-  }, [])
+  const shared = { alt: '', sizes: '100vw', loading: 'eager', fetchPriority: 'high' } as const
+  const { props: phone } = getImageProps({ ...shared, src: '/media/durum-kebab.jpeg', width: 896, height: 1200 })
+  const { props: wide } = getImageProps({ ...shared, src: '/media/hero.jpeg', width: 1376, height: 768 })
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background with Ken Burns */}
-      <div className="absolute inset-0 animate-ken-burns">
-        <img
-          src="/media/hero.jpeg"
-          alt="Shawarma roasting on the grill"
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/60 to-dark-bg/20" />
-      <div className="absolute inset-0 bg-gradient-to-r from-dark-bg/40 via-transparent to-dark-bg/40" />
-
-      {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <p
-          ref={estRef}
-          className="text-gold text-xs md:text-sm tracking-[0.5em] uppercase font-inter mb-6"
-        >
-          ✦ &nbsp;{tr.hero.est}&nbsp; ✦
-        </p>
-
-        <h1
-          ref={titleRef}
-          className="font-playfair text-cream leading-none tracking-tight mb-6"
-          style={{ fontSize: 'clamp(3rem, 9vw, 7rem)' }}
-        >
-          One Way<br />Shawarma
-        </h1>
-
-        {/* Gold divider */}
-        <div className="flex items-center justify-center gap-4 mb-6">
-          <div className="h-[1px] w-16 bg-gold/50" />
-          <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-          <div className="h-[1px] w-16 bg-gold/50" />
+    <section id="top" className="overflow-hidden bg-turmeric pb-8 md:pb-14">
+      <div className="wrap">
+        <div className="grid gap-6 pt-6 lg:grid-cols-[2fr_1fr] lg:items-end lg:gap-12 lg:pt-10">
+          <h1 className="text-balance text-[clamp(3rem,5.8vw,5.25rem)] font-black leading-[0.94] tracking-[-0.045em]">
+            Straight off the grill, into your hands
+          </h1>
+          <div className="lg:pb-1">
+            <p className="max-w-[46ch] text-lg font-semibold leading-snug md:text-xl">
+              Chicken shawarma, loaded wraps and sharing platters. 100% halal, made fresh, from{' '}
+              {formatPrice(lowestPrice)}.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href="#menu" className="btn bg-chilli text-white hover:bg-chilli-dark">
+                Start your order
+              </a>
+              <a
+                href={`tel:${PHONE_TEL}`}
+                className="py-3 text-lg font-extrabold underline decoration-2 underline-offset-4 hover:decoration-4"
+              >
+                Call {PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
         </div>
-
-        <p
-          ref={tagRef}
-          className="text-cream/80 font-inter text-lg md:text-2xl tracking-widest uppercase mb-10"
-        >
-          {tr.hero.tagline}
-        </p>
-
-        <button
-          ref={btnRef}
-          onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}
-          className="group inline-flex items-center gap-3 border border-gold text-gold hover:bg-gold hover:text-dark-bg font-inter text-sm tracking-[0.3em] uppercase px-8 py-4 transition-all duration-300"
-        >
-          {tr.hero.cta}
-          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-        </button>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
-        <div className="w-[1px] h-12 bg-gold/50 animate-[float_2s_ease-in-out_infinite]" />
-        <span className="text-gold text-[10px] tracking-[0.3em] uppercase font-inter">Scroll</span>
-      </div>
+      <picture className="mt-6 block md:mt-4">
+        <source media="(min-width: 768px)" srcSet={wide.srcSet ?? wide.src} sizes="100vw" />
+        <img
+          {...phone}
+          alt="Chicken shawarma, hot off the grill"
+          className="hero-arrow mx-auto h-[440px] w-[calc(100%-2.5rem)] object-cover object-[50%_45%] md:mx-0 md:h-[clamp(340px,37vw,620px)] md:w-[97%] md:object-[50%_52%]"
+        />
+      </picture>
+
+      <nav aria-label="Menu sections" className="wrap mt-6 flex justify-between text-lg font-extrabold md:hidden">
+        {sections.map(({ label, href }) => (
+          <a key={href} href={href} className="py-2 underline decoration-2 underline-offset-4">
+            {label}
+          </a>
+        ))}
+      </nav>
     </section>
   )
 }

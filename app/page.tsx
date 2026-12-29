@@ -1,29 +1,46 @@
-import LoadingScreen from '@/components/LoadingScreen'
-import SmoothScroll from '@/components/SmoothScroll'
-import Navbar from '@/components/Navbar'
+import Header from '@/components/Header'
 import Hero from '@/components/Hero'
-import InfoBar from '@/components/InfoBar'
 import Menu from '@/components/Menu'
-import WhyUs from '@/components/WhyUs'
-import Catering from '@/components/Catering'
+import Platters from '@/components/Platters'
+import HowToOrder from '@/components/HowToOrder'
+import PartyOrders from '@/components/PartyOrders'
 import Footer from '@/components/Footer'
-import WhatsAppButton from '@/components/WhatsAppButton'
+import Bag from '@/components/Bag'
+import { BagProvider } from '@/context/BagContext'
+import { BRAND, PHONE_TEL } from '@/lib/contact'
+import { menuItems } from '@/data/menu'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: BRAND,
+  telephone: PHONE_TEL,
+  servesCuisine: ['Shawarma', 'Middle Eastern'],
+  hasMenu: {
+    '@type': 'Menu',
+    hasMenuItem: menuItems.map(item => ({
+      '@type': 'MenuItem',
+      name: item.name,
+      description: item.description,
+      offers: { '@type': 'Offer', price: item.price, priceCurrency: 'PKR' },
+    })),
+  },
+}
 
 export default function Home() {
   return (
-    <>
-      <LoadingScreen />
-      <SmoothScroll />
-      <Navbar />
+    <BagProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <Header />
       <main>
         <Hero />
-        <InfoBar />
         <Menu />
-        <Catering />
-        <WhyUs />
-        <Footer />
+        <Platters />
+        <HowToOrder />
+        <PartyOrders />
       </main>
-      <WhatsAppButton />
-    </>
+      <Footer />
+      <Bag />
+    </BagProvider>
   )
 }

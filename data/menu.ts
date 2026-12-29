@@ -19,7 +19,7 @@ export const menuItems: MenuItem[] = [
   {
     id: 'signature-shawarma',
     name: 'Signature Shawarma',
-    description: 'Our house shawarma — tender chicken carved fresh off the grill, wrapped with sauces',
+    description: 'Tender chicken carved fresh off the grill, wrapped with our sauces',
     price: 360,
     image: '/media/durum-kebab.jpeg',
     category: 'shawarma',
@@ -28,9 +28,9 @@ export const menuItems: MenuItem[] = [
 
   // ── WRAPS ───────────────────────────────────────────────────────────────────
   {
-    id: 'hitler-spicy',
-    name: 'Hitler Spicy',
-    description: 'For heat lovers — loaded with our fiery Hitler spicy sauce',
+    id: 'fire-spicy',
+    name: 'Fire Spicy',
+    description: 'For heat lovers, loaded with our fiery house sauce',
     price: 400,
     image: '/media/durums-wraps.jpeg',
     category: 'wraps',
@@ -55,7 +55,7 @@ export const menuItems: MenuItem[] = [
   {
     id: 'king-of-beiruti',
     name: 'King of Beiruti',
-    description: 'Our loaded Beirut-style wrap — the king of the menu',
+    description: 'Our loaded Beirut-style wrap, the king of the menu',
     price: 450,
     image: '/media/durums-wraps.jpeg',
     category: 'wraps',
@@ -66,26 +66,26 @@ export const menuItems: MenuItem[] = [
   {
     id: 'al-arab-platter',
     name: 'Al Arab Platter',
-    description: 'A single-serving platter with wrap, bites and sauces',
+    description: 'A full plate for one',
     price: 450,
     image: '/media/plato-kebab.jpeg',
     category: 'platters',
-    includes: ['1 shawarma wrap, 6 bites', 'Pickles salad', 'Hitler spicy sauce', 'Garlic sauce'],
+    includes: ['1 shawarma wrap, 6 bites', 'Pickles salad', 'Fire spicy sauce', 'Garlic sauce'],
   },
   {
     id: 'al-sham-platter',
     name: 'Al Sham Platter',
-    description: 'Made for two — wraps, bites, sauces and grilled chicken',
+    description: 'Made for two',
     price: 1150,
     image: '/media/plates.jpeg',
     category: 'platters',
     badge: 'popular',
-    includes: ['2 shawarma wraps, 12 bites', 'Pickles salad', '1 mustard sauce', '1 Hitler spicy sauce', '100 gm grilled chicken'],
+    includes: ['2 shawarma wraps, 12 bites', 'Pickles salad', '1 mustard sauce', '1 Fire spicy sauce', '100 gm grilled chicken'],
   },
   {
     id: 'al-beirut-platter',
     name: 'Al Beirut Platter',
-    description: 'The family feast — wraps, bites, five sauces, grilled chicken & fries',
+    description: 'The family feast',
     price: 1800,
     image: '/media/sish-tavuk.jpeg',
     category: 'platters',
@@ -95,9 +95,14 @@ export const menuItems: MenuItem[] = [
       'Garlic sauce',
       'BBQ sauce',
       'Mustard sauce',
-      'Hitler spicy sauce',
+      'Fire spicy sauce',
       '150 gm grilled chicken',
       'French fries',
     ],
   },
 ]
+
+export const itemById = (id: string) => menuItems.find(item => item.id === id)
+export const wraps = menuItems.filter(item => item.category !== 'platters')
+export const platters = menuItems.filter(item => item.category === 'platters')
+export const lowestPrice = Math.min(...menuItems.map(item => item.price))
