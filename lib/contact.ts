@@ -1,4 +1,4 @@
-export const BRAND = 'One Way Shawarma'
+export const BRAND = 'Al Arabi Shawarma'
 export const OWNER = 'Imran Haider'
 export const PHONE_DISPLAY = '0300 2189122'
 export const PHONE_TEL = '+923002189122'

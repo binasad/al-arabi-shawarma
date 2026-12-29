@@ -10,12 +10,12 @@ const overpass = Overpass({
 })
 
 export const metadata: Metadata = {
-  title: 'One Way Shawarma: shawarma, wraps and platters on WhatsApp',
+  title: 'Al Arabi Shawarma: shawarma, wraps and platters on WhatsApp',
   description:
     'Fresh chicken shawarma, loaded wraps and sharing platters. 100% halal. Order on WhatsApp: 0300 2189122. Live shawarma counter for parties.',
-  keywords: ['shawarma', 'wraps', 'platters', 'halal', 'party catering', 'one way shawarma'],
+  keywords: ['shawarma', 'wraps', 'platters', 'halal', 'party catering', 'al arabi shawarma'],
   openGraph: {
-    title: 'One Way Shawarma',
+    title: 'Al Arabi Shawarma',
     description: 'Fresh chicken shawarma, loaded wraps and sharing platters. Order on WhatsApp.',
     type: 'website',
   },

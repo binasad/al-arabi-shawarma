@@ -1,6 +1,6 @@
-# One Way Shawarma
+# Al Arabi Shawarma
 
-Website for One Way Shawarma — signature shawarma, wraps and special platters.
+Website for Al Arabi Shawarma — signature shawarma, wraps and special platters.
 
 ```bash
 npm install

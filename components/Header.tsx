@@ -12,7 +12,7 @@ export default function Header() {
       <div className="wrap flex h-[68px] items-center justify-between gap-3">
         <a href="#top" className="flex items-center gap-2.5 whitespace-nowrap text-base font-black min-[360px]:text-xl tracking-tight md:text-2xl">
           <span className="sign-arrow bg-char py-1.5 pl-3 pr-7 leading-none text-turmeric">
-            <span className="relative top-0.5">One Way</span>
+            <span className="relative top-0.5">Al Arabi</span>
           </span>
           <span className="relative top-0.5 leading-none">Shawarma</span>
         </a>
